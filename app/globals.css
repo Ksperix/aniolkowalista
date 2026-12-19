@@ -94,25 +94,8 @@ body {
   padding: 0 8px;
 }
 
-.brand-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid var(--gold-border);
-  color: #8f641b;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: 0 4px 16px rgba(198, 146, 54, 0.1);
-  backdrop-filter: blur(12px);
-}
-
 .brand-title {
-  margin: 14px 0 8px;
+  margin: 0 0 8px;
   font-family: var(--font-montserrat), var(--font-lexend), sans-serif;
   font-size: clamp(26px, 7vw, 33px);
   font-weight: 900;
@@ -384,9 +367,10 @@ select.control {
 
 .check-card {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   gap: 12px;
-  padding: 14px;
+  padding: 14px 16px;
   border-radius: 16px;
   background: var(--gold-soft);
   border: 1.5px solid var(--gold-border);
@@ -403,7 +387,7 @@ select.control {
 .check-card input {
   width: 22px;
   height: 22px;
-  margin: 1px 0 0;
+  margin: 0;
   flex-shrink: 0;
   accent-color: var(--accent);
   cursor: pointer;
@@ -411,7 +395,7 @@ select.control {
 
 .check-card span {
   font-size: 13.5px;
-  line-height: 1.45;
+  line-height: 1.4;
   font-weight: 600;
   color: var(--ink);
 }
@@ -545,23 +529,9 @@ select.control {
   text-align: center;
 }
 
-.result-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: var(--gold-soft);
-  border: 1px solid var(--gold-border);
-  color: #8f641b;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-
 .result-label {
-  margin: 0 0 8px;
-  font-size: 14px;
+  margin: 0 0 12px;
+  font-size: 14.5px;
   color: var(--ink-muted);
 }
 
