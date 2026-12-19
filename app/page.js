@@ -351,15 +351,6 @@ export default function HomePage() {
 
       <div className="app-container">
         <header className="brand-header">
-          <div className="brand-pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.5L12 17.6L5.8 21.5L7.5 14.2L2 9.5L9.2 8.8L12 2Z"
-                fill="#c69236"
-              />
-            </svg>
-            Losowanie świąteczne
-          </div>
           <h1 className="brand-title">Aniołkowa Lista Podpowiedzi</h1>
           <p className="brand-subtitle">
             Wybierz swoje imię, podaj adres e-mail i wylosuj swoją osobę.
@@ -612,7 +603,6 @@ export default function HomePage() {
         {/* KROK 4: Wynik */}
         {step === 'result' && drawResult && (
           <section className="card result-card" aria-label="Wynik losowania">
-            <div className="result-badge">✓ Losowanie zakończone</div>
             <p className="result-label">
               {drawResult.person}, Twoja wylosowana osoba to:
             </p>
@@ -633,10 +623,6 @@ export default function HomePage() {
                   'Losowanie zostało zapisane, ale nie udało się wysłać maila. Zrób zrzut ekranu dla pewności.'}
               </div>
             )}
-
-            <p className="tip-note">
-              Zachowaj ten wynik w tajemnicy i dla pewności zrób zrzut ekranu.
-            </p>
 
             <button
               type="button"
