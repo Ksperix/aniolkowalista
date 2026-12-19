@@ -18,6 +18,11 @@ const montserrat = Montserrat({
 export const metadata = {
   title: 'Aniołkowa Lista Podpowiedzi',
   description: 'Szybkie losowanie osoby do Aniołkowej Listy Podpowiedzi.',
+  icons: {
+    icon: [{ url: '/PRESENT.png', type: 'image/png' }],
+    shortcut: '/PRESENT.png',
+    apple: [{ url: '/PRESENT.png', type: 'image/png' }],
+  },
 };
 
 export const viewport = {
