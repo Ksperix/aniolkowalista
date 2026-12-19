@@ -14,9 +14,26 @@ function isValidEmail(email) {
 }
 
 /**
+ * Pobiera adres IP użytkownika z nagłówków Vercel / reverse proxy.
+ * Zwalidowany pod kątem znaków IPv4/IPv6 (chroni m.in. przed wstrzyknięciem formuły do arkusza).
+ */
+function extractClientIp(request) {
+  const forwardedFor = request.headers.get('x-forwarded-for');
+  const realIp = request.headers.get('x-real-ip');
+  const vercelForwarded = request.headers.get('x-vercel-forwarded-for');
+  const raw = (forwardedFor ? forwardedFor.split(',')[0] : '') || realIp || vercelForwarded || '';
+  const cleaned = raw.trim();
+
+  if (cleaned && cleaned.length <= 45 && /^[0-9a-fA-F.:]+$/.test(cleaned)) {
+    return cleaned;
+  }
+  return 'nieznane';
+}
+
+/**
  * GET /api/loteria
  * Pobiera listę uczestników (imię + informacja, czy już wylosowano).
- * Adresy e-mail oraz przypisane osoby nigdy nie są zwracane do przeglądarki.
+ * Adresy e-mail, przypisane osoby, blokady i logi nigdy nie są zwracane do przeglądarki.
  */
 export async function GET() {
   const { url, secret } = getConfig();
@@ -73,7 +90,7 @@ export async function GET() {
 
 /**
  * POST /api/loteria
- * Przekazuje bezpiecznie żądanie losowania do Google Apps Script.
+ * Przekazuje bezpiecznie żądanie losowania (wraz z IP) do Google Apps Script.
  */
 export async function POST(request) {
   const { url, secret } = getConfig();
@@ -101,6 +118,7 @@ export async function POST(request) {
   const name = String(body?.name || '').trim();
   const email = String(body?.email || '').trim().toLowerCase();
   const confirmed = Boolean(body?.confirmed);
+  const clientIp = extractClientIp(request);
 
   if (!name) {
     return NextResponse.json(
@@ -136,6 +154,7 @@ export async function POST(request) {
         secret,
         name,
         email,
+        ip: clientIp,
       }),
       signal: AbortSignal.timeout(25000),
     });
